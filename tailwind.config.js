@@ -1,0 +1,1 @@
+export default {content:['./index.html','./src/**/*.{ts,tsx}'],theme:{extend:{fontFamily:{sans:['"Schibsted Grotesk"','system-ui','sans-serif']},colors:{ink:'#0F2A33',paper:'#EEF1F3',ember:'#E8A317',steel:'#5B7480'}}}};

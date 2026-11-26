@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: forgeiq-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: forgeiq
+      POSTGRES_USER: forgeiq
+      POSTGRES_PASSWORD: forgeiq_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - forgeiq_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forgeiq -d forgeiq"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  forgeiq_pgdata:
